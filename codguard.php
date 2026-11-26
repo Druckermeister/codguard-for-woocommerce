@@ -1,13 +1,13 @@
 <?php
 
 /**
- * Plugin Name: CodGuard for WooCommerce
- * Plugin URI: https://codguard.com
+ * Plugin Name: CodGuard
+ * Plugin URI: https://github.com/Druckermeister/codguard-for-woocommerce/
  * Description: Integrates with the CodGuard API to manage cash-on-delivery payment options based on customer ratings and synchronize order data.
- * Version: 2.2.7
+ * Version: 2.2.8
  * Author: CodGuard
  * Author URI: https://codguard.com
- * Text Domain: codguard
+ * Text Domain: codguard-for-woocommerce
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
@@ -23,29 +23,10 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('CODGUARD_VERSION', '2.2.7');
+define('CODGUARD_VERSION', '2.2.8');
 define('CODGUARD_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CODGUARD_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('CODGUARD_PLUGIN_BASENAME', plugin_basename(__FILE__));
-
-/**
- * Initialize automatic updates from GitHub
- */
-require CODGUARD_PLUGIN_DIR . 'vendor/autoload.php';
-
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
-
-$codguard_update_checker = PucFactory::buildUpdateChecker(
-    'https://github.com/Druckermeister/codguard/',
-    __FILE__,
-    'codguard'
-);
-
-// Enable GitHub releases
-$codguard_update_checker->getVcsApi()->enableReleaseAssets();
-
-// Set branch (optional, defaults to main)
-$codguard_update_checker->setBranch('main');
 
 /**
  * Check if WooCommerce is active
@@ -76,7 +57,7 @@ function codguard_woocommerce_missing_notice()
 {
     ?>
     <div class="notice notice-error">
-        <p><?php esc_html_e('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard'); ?></p>
+        <p><?php esc_html_e('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard-for-woocommerce'); ?></p>
     </div>
     <?php
 }
@@ -128,7 +109,7 @@ function codguard_activate()
     // Check if WooCommerce is active
     if (!codguard_is_woocommerce_active()) {
         deactivate_plugins(plugin_basename(__FILE__));
-        wp_die(esc_html__('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard'));
+        wp_die(esc_html__('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard-for-woocommerce'));
     }
 
     // Load required files
@@ -245,7 +226,7 @@ function codguard_register_custom_order_statuses()
             'label_count' => array(
                 0 => $label . ' <span class="count">(%s)</span>',
                 1 => $label . ' <span class="count">(%s)</span>',
-                'domain' => 'codguard'
+                'domain' => 'codguard-for-woocommerce'
             )
         ));
     }
@@ -277,7 +258,7 @@ function codguard_add_custom_order_statuses($order_statuses)
  */
 function codguard_plugin_action_links($links)
 {
-    $settings_link = '<a href="' . esc_url(admin_url('admin.php?page=codguard-settings')) . '">' . esc_html__('Settings', 'codguard') . '</a>';
+    $settings_link = '<a href="' . esc_url(admin_url('admin.php?page=codguard-settings')) . '">' . esc_html__('Settings', 'codguard-for-woocommerce') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 }

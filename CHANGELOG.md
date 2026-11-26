@@ -6,6 +6,16 @@ All notable changes to CodGuard integrations will be documented in this file.
 
 # WooCommerce Integration
 
+## [2.2.8] - 2026-11-26
+
+### Changed
+- Prepare the WooCommerce plugin for WordPress.org distribution and native updates.
+- Align the plugin display name and translation domain with the WordPress.org listing.
+- Exclude development dependencies and project documentation from release packages.
+
+### Fixed
+- Correct the plugin and author URI distinction, README metadata, direct access guard, and timezone-safe log timestamp.
+
 ## [2.2.7] - 2026-01-02
 
 ### Added

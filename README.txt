@@ -1,10 +1,10 @@
-=== CodGuard for WooCommerce ===
+=== CodGuard ===
 Contributors: codguard
 Tags: woocommerce, payment, cod, cash on delivery, fraud prevention
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.10
+Stable tag: 2.2.8
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

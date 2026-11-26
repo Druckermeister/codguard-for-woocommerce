@@ -17,20 +17,20 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 ?>
 
 <div class="wrap codguard-settings-wrap">
-    <h1><?php esc_html_e('CodGuard Settings', 'codguard'); ?></h1>
+    <h1><?php esc_html_e('CodGuard Settings', 'codguard-for-woocommerce'); ?></h1>
 
     <div class="codguard-settings-header">
-        <p><?php esc_html_e('Configure your CodGuard integration to manage cash-on-delivery payments based on customer ratings.', 'codguard'); ?></p>
+        <p><?php esc_html_e('Configure your CodGuard integration to manage cash-on-delivery payments based on customer ratings.', 'codguard-for-woocommerce'); ?></p>
         
         <?php if ($is_enabled) : ?>
             <div class="codguard-status codguard-status-enabled">
                 <span class="dashicons dashicons-yes-alt"></span>
-                <?php esc_html_e('Plugin Enabled', 'codguard'); ?>
+                <?php esc_html_e('Plugin Enabled', 'codguard-for-woocommerce'); ?>
             </div>
         <?php else : ?>
             <div class="codguard-status codguard-status-disabled">
                 <span class="dashicons dashicons-warning"></span>
-                <?php esc_html_e('Plugin Disabled', 'codguard'); ?>
+                <?php esc_html_e('Plugin Disabled', 'codguard-for-woocommerce'); ?>
             </div>
         <?php endif; ?>
     </div>
@@ -41,8 +41,8 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
         <!-- Section 1: API Configuration -->
         <div class="codguard-settings-section">
-            <h2><?php esc_html_e('API Configuration', 'codguard'); ?></h2>
-            <p class="description"><?php esc_html_e('Enter your CodGuard API credentials. You can find these in your CodGuard dashboard.', 'codguard'); ?></p>
+            <h2><?php esc_html_e('API Configuration', 'codguard-for-woocommerce'); ?></h2>
+            <p class="description"><?php esc_html_e('Enter your CodGuard API credentials. You can find these in your CodGuard dashboard.', 'codguard-for-woocommerce'); ?></p>
 
             <table class="form-table" role="presentation">
                 <tbody>
@@ -50,7 +50,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="shop_id">
-                                <?php esc_html_e('Shop ID', 'codguard'); ?>
+                                <?php esc_html_e('Shop ID', 'codguard-for-woocommerce'); ?>
                                 <span class="required">*</span>
                             </label>
                         </th>
@@ -64,7 +64,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 required
                             >
                             <p class="description">
-                                <?php esc_html_e('Your unique shop identifier from CodGuard.', 'codguard'); ?>
+                                <?php esc_html_e('Your unique shop identifier from CodGuard.', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -73,7 +73,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="public_key">
-                                <?php esc_html_e('Public Key', 'codguard'); ?>
+                                <?php esc_html_e('Public Key', 'codguard-for-woocommerce'); ?>
                                 <span class="required">*</span>
                             </label>
                         </th>
@@ -88,7 +88,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 minlength="10"
                             >
                             <p class="description">
-                                <?php esc_html_e('Your API public key (minimum 10 characters).', 'codguard'); ?>
+                                <?php esc_html_e('Your API public key (minimum 10 characters).', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -97,7 +97,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="private_key">
-                                <?php esc_html_e('Private Key', 'codguard'); ?>
+                                <?php esc_html_e('Private Key', 'codguard-for-woocommerce'); ?>
                                 <span class="required">*</span>
                             </label>
                         </th>
@@ -109,11 +109,11 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                     id="private_key" 
                                     value="<?php echo esc_attr($settings['private_key']); ?>" 
                                     class="regular-text" 
-                                    placeholder="<?php esc_attr_e('••••••••••••••••', 'codguard'); ?>"
+                                    placeholder="<?php esc_attr_e('••••••••••••••••', 'codguard-for-woocommerce'); ?>"
                                     minlength="10"
                                 >
                                 <p class="description">
-                                    <?php esc_html_e('Private key is set. Leave blank to keep current value, or enter a new key to update.', 'codguard'); ?>
+                                    <?php esc_html_e('Private key is set. Leave blank to keep current value, or enter a new key to update.', 'codguard-for-woocommerce'); ?>
                                 </p>
                             <?php else : ?>
                                 <input 
@@ -126,7 +126,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                     minlength="10"
                                 >
                                 <p class="description">
-                                    <?php esc_html_e('Your API private key (minimum 10 characters). Keep this secure!', 'codguard'); ?>
+                                    <?php esc_html_e('Your API private key (minimum 10 characters). Keep this secure!', 'codguard-for-woocommerce'); ?>
                                 </p>
                             <?php endif; ?>
                         </td>
@@ -137,8 +137,8 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
         <!-- Section 2: Order Status Mapping -->
         <div class="codguard-settings-section">
-            <h2><?php esc_html_e('Order Status Mapping', 'codguard'); ?></h2>
-            <p class="description"><?php esc_html_e('Map WooCommerce order statuses to CodGuard outcomes for order reporting.', 'codguard'); ?></p>
+            <h2><?php esc_html_e('Order Status Mapping', 'codguard-for-woocommerce'); ?></h2>
+            <p class="description"><?php esc_html_e('Map WooCommerce order statuses to CodGuard outcomes for order reporting.', 'codguard-for-woocommerce'); ?></p>
 
             <table class="form-table" role="presentation">
                 <tbody>
@@ -146,7 +146,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="good_status">
-                                <?php esc_html_e('Successful Order Status', 'codguard'); ?>
+                                <?php esc_html_e('Successful Order Status', 'codguard-for-woocommerce'); ?>
                             </label>
                         </th>
                         <td>
@@ -158,7 +158,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 <?php endforeach; ?>
                             </select>
                             <p class="description">
-                                <?php esc_html_e('Orders with this status will be allowed for future COD payments.', 'codguard'); ?>
+                                <?php esc_html_e('Orders with this status will be allowed for future COD payments.', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -167,7 +167,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="refused_status">
-                                <?php esc_html_e('Refused Order Status', 'codguard'); ?>
+                                <?php esc_html_e('Refused Order Status', 'codguard-for-woocommerce'); ?>
                             </label>
                         </th>
                         <td>
@@ -179,7 +179,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 <?php endforeach; ?>
                             </select>
                             <p class="description">
-                                <?php esc_html_e('Orders with this status will be blocked for future COD payments.', 'codguard'); ?>
+                                <?php esc_html_e('Orders with this status will be blocked for future COD payments.', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -188,20 +188,20 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
             <!-- Create Custom Status -->
             <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
-                <h3 style="margin-top: 0;"><?php esc_html_e('Create Custom Order Status', 'codguard'); ?></h3>
+                <h3 style="margin-top: 0;"><?php esc_html_e('Create Custom Order Status', 'codguard-for-woocommerce'); ?></h3>
                 <p class="description">
-                    <?php esc_html_e('Need a custom order status? Create one here and it will be immediately available in the dropdowns above.', 'codguard'); ?>
+                    <?php esc_html_e('Need a custom order status? Create one here and it will be immediately available in the dropdowns above.', 'codguard-for-woocommerce'); ?>
                 </p>
                 <div style="margin-top: 15px;">
                     <input
                         type="text"
                         id="custom_status_name"
-                        placeholder="<?php esc_attr_e('Enter status name (e.g., Pending Payment)', 'codguard'); ?>"
+                        placeholder="<?php esc_attr_e('Enter status name (e.g., Pending Payment)', 'codguard-for-woocommerce'); ?>"
                         class="regular-text"
                         maxlength="50"
                     >
                     <button type="button" id="codguard-create-status" class="button button-secondary">
-                        <?php esc_html_e('Create Status', 'codguard'); ?>
+                        <?php esc_html_e('Create Status', 'codguard-for-woocommerce'); ?>
                     </button>
                 </div>
                 <div id="codguard-status-message" style="display: none; margin-top: 10px;"></div>
@@ -210,15 +210,15 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
         <!-- Section 3: Payment Method Configuration -->
         <div class="codguard-settings-section">
-            <h2><?php esc_html_e('Payment Method Configuration', 'codguard'); ?></h2>
-            <p class="description"><?php esc_html_e('Select which payment methods should trigger customer rating checks.', 'codguard'); ?></p>
+            <h2><?php esc_html_e('Payment Method Configuration', 'codguard-for-woocommerce'); ?></h2>
+            <p class="description"><?php esc_html_e('Select which payment methods should trigger customer rating checks.', 'codguard-for-woocommerce'); ?></p>
 
             <table class="form-table" role="presentation">
                 <tbody>
                     <tr>
                         <th scope="row">
                             <label>
-                                <?php esc_html_e('Cash on Delivery Methods', 'codguard'); ?>
+                                <?php esc_html_e('Cash on Delivery Methods', 'codguard-for-woocommerce'); ?>
                             </label>
                         </th>
                         <td>
@@ -237,11 +237,11 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                     <?php endforeach; ?>
                                 </fieldset>
                                 <p class="description">
-                                    <?php esc_html_e('Select all payment methods that should trigger customer rating checks. Typically, this includes cash on delivery methods.', 'codguard'); ?>
+                                    <?php esc_html_e('Select all payment methods that should trigger customer rating checks. Typically, this includes cash on delivery methods.', 'codguard-for-woocommerce'); ?>
                                 </p>
                             <?php else : ?>
                                 <p class="description">
-                                    <?php esc_html_e('No payment gateways are currently available. Please configure your WooCommerce payment methods first.', 'codguard'); ?>
+                                    <?php esc_html_e('No payment gateways are currently available. Please configure your WooCommerce payment methods first.', 'codguard-for-woocommerce'); ?>
                                 </p>
                             <?php endif; ?>
                         </td>
@@ -252,8 +252,8 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
         <!-- Section 4: Rating Settings -->
         <div class="codguard-settings-section">
-            <h2><?php esc_html_e('Rating Settings', 'codguard'); ?></h2>
-            <p class="description"><?php esc_html_e('Configure how customer ratings affect payment method availability.', 'codguard'); ?></p>
+            <h2><?php esc_html_e('Rating Settings', 'codguard-for-woocommerce'); ?></h2>
+            <p class="description"><?php esc_html_e('Configure how customer ratings affect payment method availability.', 'codguard-for-woocommerce'); ?></p>
 
             <table class="form-table" role="presentation">
                 <tbody>
@@ -261,7 +261,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="rating_tolerance">
-                                <?php esc_html_e('Rating Tolerance', 'codguard'); ?>
+                                <?php esc_html_e('Rating Tolerance', 'codguard-for-woocommerce'); ?>
                             </label>
                         </th>
                         <td>
@@ -276,7 +276,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 class="small-text"
                             > %
                             <p class="description">
-                                <?php esc_html_e('Customers with a rating below this threshold will not be able to use COD payment methods. Recommended: 30-40%.', 'codguard'); ?>
+                                <?php esc_html_e('Customers with a rating below this threshold will not be able to use COD payment methods. Recommended: 30-40%.', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -285,7 +285,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                     <tr>
                         <th scope="row">
                             <label for="rejection_message">
-                                <?php esc_html_e('Rejection Message', 'codguard'); ?>
+                                <?php esc_html_e('Rejection Message', 'codguard-for-woocommerce'); ?>
                             </label>
                         </th>
                         <td>
@@ -298,7 +298,7 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
                                 required
                             ><?php echo esc_textarea($settings['rejection_message']); ?></textarea>
                             <p class="description">
-                                <?php esc_html_e('This message will be displayed to customers whose rating is below the tolerance threshold. Maximum 500 characters.', 'codguard'); ?>
+                                <?php esc_html_e('This message will be displayed to customers whose rating is below the tolerance threshold. Maximum 500 characters.', 'codguard-for-woocommerce'); ?>
                             </p>
                         </td>
                     </tr>
@@ -308,14 +308,14 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
 
         <!-- Save Button -->
         <p class="submit">
-            <?php submit_button(esc_html__('Save Settings', 'codguard'), 'primary', 'submit', false); ?>
+            <?php submit_button(esc_html__('Save Settings', 'codguard-for-woocommerce'), 'primary', 'submit', false); ?>
         </p>
     </form>
 
     <!-- COD Block Statistics Section -->
     <div class="codguard-settings-section" style="margin-top: 30px;">
-        <h2><?php esc_html_e('COD Block Statistics', 'codguard'); ?></h2>
-        <p class="description"><?php esc_html_e('View how many times cash-on-delivery payment was blocked due to low customer ratings.', 'codguard'); ?></p>
+        <h2><?php esc_html_e('COD Block Statistics', 'codguard-for-woocommerce'); ?></h2>
+        <p class="description"><?php esc_html_e('View how many times cash-on-delivery payment was blocked due to low customer ratings.', 'codguard-for-woocommerce'); ?></p>
 
         <?php
         // Get block events
@@ -351,35 +351,35 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px;">
             <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; text-align: center;">
                 <div style="font-size: 32px; font-weight: bold; color: #2271b1;"><?php echo esc_html($stats['today']); ?></div>
-                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Today', 'codguard'); ?></div>
+                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Today', 'codguard-for-woocommerce'); ?></div>
             </div>
 
             <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; text-align: center;">
                 <div style="font-size: 32px; font-weight: bold; color: #2271b1;"><?php echo esc_html($stats['week']); ?></div>
-                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Last 7 Days', 'codguard'); ?></div>
+                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Last 7 Days', 'codguard-for-woocommerce'); ?></div>
             </div>
 
             <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; text-align: center;">
                 <div style="font-size: 32px; font-weight: bold; color: #2271b1;"><?php echo esc_html($stats['month']); ?></div>
-                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Last 30 Days', 'codguard'); ?></div>
+                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('Last 30 Days', 'codguard-for-woocommerce'); ?></div>
             </div>
 
             <div style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; text-align: center;">
                 <div style="font-size: 32px; font-weight: bold; color: #2271b1;"><?php echo esc_html($stats['all']); ?></div>
-                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('All Time', 'codguard'); ?></div>
+                <div style="margin-top: 8px; color: #666;"><?php esc_html_e('All Time', 'codguard-for-woocommerce'); ?></div>
             </div>
         </div>
 
         <?php if (!empty($block_events)) : ?>
         <!-- Recent Blocks Table -->
         <div style="margin-top: 30px;">
-            <h3><?php esc_html_e('Recent Blocks', 'codguard'); ?></h3>
+            <h3><?php esc_html_e('Recent Blocks', 'codguard-for-woocommerce'); ?></h3>
             <table class="wp-list-table widefat fixed striped" style="margin-top: 10px;">
                 <thead>
                     <tr>
-                        <th style="width: 25%;"><?php esc_html_e('Date & Time', 'codguard'); ?></th>
-                        <th style="width: 50%;"><?php esc_html_e('Customer Email', 'codguard'); ?></th>
-                        <th style="width: 25%;"><?php esc_html_e('Rating', 'codguard'); ?></th>
+                        <th style="width: 25%;"><?php esc_html_e('Date & Time', 'codguard-for-woocommerce'); ?></th>
+                        <th style="width: 50%;"><?php esc_html_e('Customer Email', 'codguard-for-woocommerce'); ?></th>
+                        <th style="width: 25%;"><?php esc_html_e('Rating', 'codguard-for-woocommerce'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -400,14 +400,14 @@ $is_enabled = CodGuard_Settings_Manager::is_enabled();
             <p class="description" style="margin-top: 10px;">
                 <?php
                 /* translators: %d: number of total block events */
-                printf(esc_html__('Showing 10 most recent blocks out of %d total.', 'codguard'), count($block_events));
+                printf(esc_html__('Showing 10 most recent blocks out of %d total.', 'codguard-for-woocommerce'), count($block_events));
                 ?>
             </p>
             <?php endif; ?>
         </div>
         <?php else : ?>
         <p style="margin-top: 20px; padding: 20px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
-            <?php esc_html_e('No COD blocks recorded yet. Statistics will appear here when customers are blocked from using cash-on-delivery payment.', 'codguard'); ?>
+            <?php esc_html_e('No COD blocks recorded yet. Statistics will appear here when customers are blocked from using cash-on-delivery payment.', 'codguard-for-woocommerce'); ?>
         </p>
         <?php endif; ?>
     </div>

@@ -1,0 +1,13 @@
+/.git
+/.github
+/.gitignore
+/.distignore
+/vendor
+/*.zip
+/CHANGELOG.md
+/INSTALL.md
+/README.md
+/TESTING.md
+/composer.json
+/composer.lock
+/phpstan.neon

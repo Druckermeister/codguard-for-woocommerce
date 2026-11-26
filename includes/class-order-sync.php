@@ -83,7 +83,7 @@ class CodGuard_Order_Sync
             wp_schedule_single_event(time() + self::BUNDLE_DELAY, self::SEND_HOOK);
             codguard_log(sprintf(
                 'Bundled send scheduled for %s (1 hour delay)',
-                date('Y-m-d H:i:s', time() + self::BUNDLE_DELAY)
+                gmdate('Y-m-d H:i:s', time() + self::BUNDLE_DELAY)
             ), 'info');
         }
     }
