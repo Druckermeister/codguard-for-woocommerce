@@ -7,7 +7,7 @@
  * Version: 2.2.8
  * Author: CodGuard
  * Author URI: https://codguard.com
- * Text Domain: codguard-for-woocommerce
+ * Text Domain: codguard
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
@@ -57,7 +57,7 @@ function codguard_woocommerce_missing_notice()
 {
     ?>
     <div class="notice notice-error">
-        <p><?php esc_html_e('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard-for-woocommerce'); ?></p>
+        <p><?php esc_html_e('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard'); ?></p>
     </div>
     <?php
 }
@@ -109,7 +109,7 @@ function codguard_activate()
     // Check if WooCommerce is active
     if (!codguard_is_woocommerce_active()) {
         deactivate_plugins(plugin_basename(__FILE__));
-        wp_die(esc_html__('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard-for-woocommerce'));
+        wp_die(esc_html__('CodGuard for WooCommerce requires WooCommerce to be installed and active.', 'codguard'));
     }
 
     // Load required files
@@ -226,7 +226,7 @@ function codguard_register_custom_order_statuses()
             'label_count' => array(
                 0 => $label . ' <span class="count">(%s)</span>',
                 1 => $label . ' <span class="count">(%s)</span>',
-                'domain' => 'codguard-for-woocommerce'
+                'domain' => 'codguard'
             )
         ));
     }
@@ -258,7 +258,7 @@ function codguard_add_custom_order_statuses($order_statuses)
  */
 function codguard_plugin_action_links($links)
 {
-    $settings_link = '<a href="' . esc_url(admin_url('admin.php?page=codguard-settings')) . '">' . esc_html__('Settings', 'codguard-for-woocommerce') . '</a>';
+    $settings_link = '<a href="' . esc_url(admin_url('admin.php?page=codguard-settings')) . '">' . esc_html__('Settings', 'codguard') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 }

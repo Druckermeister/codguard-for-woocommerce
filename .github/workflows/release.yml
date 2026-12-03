@@ -22,26 +22,10 @@ jobs:
 
       - name: Create release zip
         run: |
-          zip -r codguard-${{ steps.get_version.outputs.VERSION }}.zip . \
-            -x "*.git*" \
-            -x "*.env" \
-            -x "CREDENTIALS.md" \
-            -x "GITHUB-RENAME-INSTRUCTIONS.md" \
-            -x "*.backup" \
-            -x "node_modules/*" \
-            -x ".claude/*" \
-            -x "vendor/*" \
-            -x ".github/*" \
-            -x "*.zip" \
-            -x "CHANGELOG.md" \
-            -x "INSTALL.md" \
-            -x "README.md" \
-            -x "TESTING.md" \
-            -x "composer.json" \
-            -x "composer.lock" \
-            -x "phpstan.neon" \
-            -x ".distignore" \
-            -x ".gitignore"
+          mkdir -p build/codguard
+          cp codguard.php README.txt build/codguard/
+          cp -R assets includes languages build/codguard/
+          (cd build && zip -qr "../codguard-${{ steps.get_version.outputs.VERSION }}.zip" codguard)
 
       - name: Extract changelog for this version
         id: changelog
@@ -94,9 +78,9 @@ jobs:
         run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Deploy to WordPress.org
-        uses: 10up/action-wordpress-plugin-deploy@v2.3.0
+        uses: 10up/action-wordpress-plugin-deploy@2.3.0
         env:
-          SLUG: codguard-for-woocommerce
+          SLUG: codguard
           VERSION: ${{ steps.get_version.outputs.VERSION }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

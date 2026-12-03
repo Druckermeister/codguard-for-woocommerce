@@ -14,6 +14,16 @@ Integrates with CodGuard API to manage cash-on-delivery payments based on custom
 
 CodGuard for WooCommerce helps you manage COD (Cash on Delivery) orders by checking customer ratings and automatically syncing order data with the CodGuard platform.
 
+== External Service ==
+
+This plugin connects to the CodGuard service at https://api.codguard.com, operated by sequitur s.r.o. A CodGuard account and API credentials are required.
+
+* Customer rating: During checkout, when a configured COD payment method is selected and a valid billing email is provided, the plugin requests a rating from https://api.codguard.com/api/customer-rating/{shop_id}/{email}. It sends the shop ID and customer billing email in the request URL, along with the shop's public API key. The email is not hashed by the plugin.
+* Checkout feedback: After a rating is obtained, the plugin sends the shop ID, billing email, rating, configured threshold and resulting decision (allowed or blocked) to https://api.codguard.com/api/feedback, using the public API key. If CodGuard reports a new customer with a 404 response, the plugin uses a default rating and sends feedback for that decision.
+* Order synchronization: When an order changes to a configured successful or refused status, the plugin queues the shop ID, order number, status, outcome, billing email, phone number, country, postal code and billing address for upload to https://api.codguard.com/api/orders/import, using the public and private API keys. Queued orders are scheduled for sending approximately one hour after the first qualifying status change. Orders without a billing email are skipped.
+
+See the [CodGuard Terms and Conditions](https://www.codguard.com/terms-and-conditions/) and [Privacy Statement](https://www.codguard.com/gdpr/) for information about the service.
+
 == What's Included ==
 
 Phase 1: Admin Panel & Configuration ✅
@@ -29,10 +39,8 @@ Phase 2: Customer Rating Check ✅
 - No popups or modals - works invisibly
 - Fail-open fallback for API errors
 
-Phase 3: Daily Order Upload ✅
-- Automated sync at 02:00 daily
-- Manual sync button
-- Sync status dashboard
+Phase 3: Order Synchronization ✅
+- Automatic bundled uploads after qualifying order status changes
 - Comprehensive logging
 
 == Quick Installation ==
@@ -47,7 +55,7 @@ Phase 3: Daily Order Upload ✅
    → Enter API credentials
    → Save Settings
    
-4. Done! Sync auto-scheduled.
+4. Qualifying order status changes are queued for synchronization.
 
 == Requirements ==
 
