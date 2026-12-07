@@ -14,6 +14,8 @@ Integrates with CodGuard API to manage cash-on-delivery payments based on custom
 
 CodGuard for WooCommerce helps you manage COD (Cash on Delivery) orders by checking customer ratings and automatically syncing order data with the CodGuard platform.
 
+https://www.youtube.com/shorts/ciyKoMbeA28
+
 == External Service ==
 
 This plugin connects to the CodGuard service at https://api.codguard.com, operated by sequitur s.r.o. A CodGuard account and API credentials are required.
