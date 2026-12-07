@@ -74,3 +74,8 @@ API Docs: https://codguard.com/docs
 7 PHP files (fully functional)
 2 CSS/JS files (admin interface)
 README.txt (this file)
+
+== Changelog ==
+
+= 2.2.8 =
+* Added CodGuard plugin directory logo artwork.
